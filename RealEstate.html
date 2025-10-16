@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Homes | Real Estate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="font-sans text-white bg-white">
+
+  <!-- Navbar -->
+  <header class="bg-gradient-to-r from-[#004466] via-[#00bcd4] to-[#43cea2] p-3 md:p-4 flex justify-between items-center sticky top-0 z-50">
+    <div class="text-xl font-bold">🏠 Dream Homes</div>
+    <!-- Hamburger Button (Mobile) -->
+    <button id="menuBtn" class="md:hidden text-white focus:outline-none" aria-label="Open Menu">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex space-x-4 md:space-x-6">
+      <a href="#properties" class="text-white hover:underline">Properties</a>
+      <a href="#about" class="text-white hover:underline">About Us</a>
+      <a href="#team" class="text-white hover:underline">Our Team</a>
+      <a href="#privacy" class="text-white hover:underline">Privacy</a>
+      <a href="#contact" class="text-white hover:underline">Contact Us</a>
+    </nav>
+    <!-- Mobile Nav -->
+    <nav id="mobileMenu"
+      class="fixed top-0 left-0 w-full h-full bg-[#004466] bg-opacity-95 flex flex-col items-center justify-center space-y-8 z-50 transition-transform duration-300 transform -translate-x-full md:hidden">
+      <button id="closeMenu" class="absolute top-5 right-6 text-white text-3xl" aria-label="Close Menu">&times;</button>
+      <a href="#properties" class="text-white text-2xl hover:underline" onclick="closeMobileMenu()">Properties</a>
+      <a href="#about" class="text-white text-2xl hover:underline" onclick="closeMobileMenu()">About Us</a>
+      <a href="#team" class="text-white text-2xl hover:underline" onclick="closeMobileMenu()">Our Team</a>
+      <a href="#privacy" class="text-white text-2xl hover:underline" onclick="closeMobileMenu()">Privacy</a>
+      <a href="#contact" class="text-white text-2xl hover:underline" onclick="closeMobileMenu()">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen bg-[url('/images/villa.jpg')] bg-cover bg-center flex items-center justify-center">
+    <div
+      class="absolute inset-0 bg-black/60 flex flex-col md:flex-row justify-between items-center px-6 md:px-28 gap-10">
+      <div class="max-w-xl" id="heroText">
+        <p class="mb-2 text-lg">📍 You are here</p>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Let's Find Your Property</h1>
+        <p class="text-base md:text-lg">Your dream home is just a few clicks away.</p>
+      </div>
+      <div class="bg-slate-800 rounded-2xl p-8 w-full max-w-xs" id="searchBox">
+        <div class="flex mb-6">
+          <button class="flex-1 p-2 bg-teal-700 text-white font-bold opacity-100 rounded-l-md">Buy</button>
+          <button class="flex-1 p-2 bg-teal-700 text-white font-bold opacity-70 rounded-r-md">Rent</button>
+        </div>
+        <select class="w-[90%] p-2 mb-2 rounded-md text-black">
+          <option>Apartment</option>
+          <option>Villa</option>
+          <option>Plot</option>
+        </select>
+        <select class="w-[90%] p-2 mb-2 rounded-md text-black">
+          <option>Mumbai</option>
+          <option>Delhi</option>
+          <option>Bangalore</option>
+        </select>
+        <button class="w-[90%] p-2 mt-2 rounded-md bg-teal-700 text-white font-bold cursor-pointer hover:bg-teal-800">🔍
+          Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Properties -->
+  <section id="properties" class="bg-[#f9f9f9] py-16 px-5 text-black">
+    <h2 class="text-4xl font-extrabold text-center mb-8 text-[#004466] tracking-tight drop-shadow-lg">
+          <span
+            class="inline-block bg-gradient-to-r from-[#004466] via-[#00bcd4] to-[#43cea2] bg-clip-text text-transparent">
+            Properties
+          </span>
+        </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 container mx-auto">
+      <!-- Cards -->
+      <div class="property-card bg-white border border-gray-300 p-4 text-center rounded shadow">
+        <a href="/properties/modern-villa.html">
+          <img src="/images/Villa.jpg" class="w-full h-auto rounded" />
+          <h3 class="mt-4 font-semibold">Villa 1</h3>
+          <p>3BHK</p>
+        </a>
+      </div>
+      <div class="property-card bg-white border border-gray-300 p-4 text-center rounded shadow">
+        <a href="/properties/city-apartment.html">
+          <img src="/images/City Apartment.jpg" class="w-full h-auto rounded" />
+          <h3 class="mt-4 font-semibold">Villa 2</h3>
+          <p>3BHK</p>
+        </a>
+      </div>
+      <div class="property-card bg-white border border-gray-300 p-4 text-center rounded shadow">
+        <a href="/properties/luxury-bungalow.html">
+          <img src="/images/Luxury Bungalow.jpg" class="w-full h-auto rounded" />
+          <h3 class="mt-4 font-semibold">Luxury Bungalow</h3>
+          <p>5 BHK, 4 Bath in Bangalore</p>
+        </a>
+      </div>
+      <div class="property-card bg-white border border-gray-300 p-4 text-center rounded shadow">
+        <a href="/properties/beach-house.html">
+          <img src="/images/Beach House.jpg" class="w-full h-auto rounded" />
+          <h3 class="mt-4 font-semibold">Beach House</h3>
+          <p>3 BHK, 2 Bath in Goa</p>
+        </a>
+      </div>
+      <div class="property-card bg-white border border-gray-300 p-4 text-center rounded shadow">
+        <a href="/properties/suburban-home.html">
+          <img src="/images/Suburban Home.jpg" class="w-full h-auto rounded" />
+          <h3 class="mt-4 font-semibold">Suburban Home</h3>
+          <p>3 BHK, 2 Bath in Chennai</p>
+        </a>
+      </div>
+      <div class="property-card bg-white border border-gray-300 p-4 text-center rounded shadow">
+        <a href="/properties/studio-flat.html">
+          <img src="/images/Studio Flat.jpg" class="w-full h-auto rounded" />
+          <h3 class="mt-4 font-semibold">Studio Flat</h3>
+          <p>1 BHK, 1 Bath in Delhi</p>
+        </a>
+      </div>
+      <div class="property-card bg-white border border-gray-300 p-4 text-center rounded shadow">
+        <a href="/properties/mountain-cabin.html">
+          <img src="/images/Mountain Cabin.jpg" class="w-full h-auto rounded" />
+          <h3 class="mt-4 font-semibold">Mountain Cabin</h3>
+          <p>2 BHK, 1 Bath in Manali</p>
+        </a>
+      </div>
+      <div class="property-card bg-white border border-gray-300 p-4 text-center rounded shadow">
+        <a href="/properties/penthouse-suite.html">
+          <img src="/images/Penthouse Suite.webp" class="w-full h-auto rounded" />
+          <h3 class="mt-4 font-semibold">Penthouse Suite</h3>
+          <p>4 BHK, 3 Bath in Hyderabad</p>
+          < </div>
+      </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" class="bg-gradient-to-br from-white via-gray-50 to-white py-20 px-6 text-gray-800">
+    <div class="max-w-5xl mx-auto text-center">
+      <!-- About Heading with Gradient and Letter Animation -->
+      <h2 id="aboutHeading"
+        class="text-4xl font-extrabold text-center mb-8 text-[#004466] tracking-tight drop-shadow-lg bg-gradient-to-r from-[#004466] via-[#00bcd4] to-[#43cea2] bg-clip-text text-transparent">
+        <span id="headingText" class="inline-block">About Dream Homes</span>
+      </h2>
+
+      <p class="about-para text-lg mb-4 opacity-0 translate-y-6">
+        At <span class="font-semibold text-[#004466]">Dream Homes</span>, we believe a house is more than bricks and
+        mortar—it's your comfort zone, your story, and your future.
+      </p>
+      <p class="about-para text-lg opacity-0 translate-y-6">
+        Founded in 2010, we have helped over <span class="font-semibold">10,000+ families</span> find their perfect
+        place across India. Our team of experts combines technology and personal support to ensure a smooth buying or
+        renting experience. With local knowledge and global perspective, we’re not just real estate agents—we’re
+        matchmakers for homes and people.
+      </p>
+    </div>
+  </section>
+
+
+
+
+  <!-- Our Team -->
+  <section id="team" class="bg-gray-50 py-20 px-6 text-gray-800">
+    <div class="bg-white shadow-xl rounded-lg p-6 text-center hover:scale-105 transition-transform team-card">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-4xl font-extrabold text-center mb-8 text-[#004466] tracking-tight drop-shadow-lg">
+          <span
+            class="inline-block bg-gradient-to-r from-[#004466] via-[#00bcd4] to-[#43cea2] bg-clip-text text-transparent">
+            Meet Our Team
+          </span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+          <div class="bg-white shadow-xl rounded-lg p-6 text-center hover:scale-105 transition-transform">
+            <img
+              src="https://images.unsplash.com/photo-1627161683077-e34782c24d81?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cmVhbCUyMGVzdGF0ZSUyMGFnZW50fGVufDB8fDB8fHww"
+              alt="Anjali Kapoor" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-[#004466]" />
+            <h3 class="text-xl font-bold">Anjali Kapoorl</h3>
+            <p class="text-sm text-[#004466] font-medium mb-2">Senior Real Estate Strategist</p>
+            <p class="text-sm text-gray-600">Over 15 years helping families unlock their dream properties in Mumbai and
+              Pune.</p>
+          </div>
+
+          <div class="bg-white shadow-xl rounded-lg p-6 text-center hover:scale-105 transition-transform">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpKButhjsIfQPGaxOBAarIEfI4MwSGWvkUyw&s"
+              alt="Raj Mehta" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-[#004466]" />
+            <h3 class="text-xl font-bold">Raj Mehta</h3>
+            <p class="text-sm text-[#004466] font-medium mb-2">Operations Head</p>
+            <p class="text-sm text-gray-600">The man behind the smooth process—connecting clients to properties with
+              speed and integrity.</p>
+          </div>
+
+          <div class="bg-white shadow-xl rounded-lg p-6 text-center hover:scale-105 transition-transform">
+            <img
+              src="https://images.cloud.realogyprod.com/agents/CBR/P00200000GPWn24eth2fW4Rp2XCMIY2Leb7OatLB/P01600000GlzvdN1ZgPmaC3urJ1MqSxkxiKfuVUK.jpg"
+              alt="Priya Deshmukh" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-[#004466]" />
+            <h3 class="text-xl font-bold">Priya Deshmukh</h3>
+            <p class="text-sm text-[#004466] font-medium mb-2">Client Happiness Manager</p>
+            <p class="text-sm text-gray-600">Passionate about making people smile, she ensures every customer feels at
+              home from the first call.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Privacy Policy -->
+  <section id="privacy" class="relative py-24 px-6 bg-gradient-to-br overflow-hidden">
+    <div class="absolute top-0 left-0 w-40 h-40  rounded-full blur-2xl -z-10"></div>
+    <div class="absolute bottom-0 right-0 w-60 h-60  rounded-full blur-3xl -z-10"></div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <h2 class="text-4xl font-extrabold text-center mb-8 text-[#004466] tracking-tight drop-shadow-lg">
+        <span
+          class="inline-block bg-gradient-to-r from-[#004466] via-[#00bcd4] to-[#43cea2] bg-clip-text text-transparent">
+          Privacy Policy
+        </span>
+      </h2>
+      <p class="text-xl md:text-2xl mb-8 font-medium text-gray-700">
+        Your privacy is our promise. At <span class="font-semibold text-[#004466]">Dream Homes</span>, we protect your
+        data as if it were our own.
+      </p>
+      <div class="grid md:grid-cols-2 gap-8 text-left text-gray-800">
+        <div
+          class="bg-white/80 rounded-xl shadow-lg p-6 border-l-4 border-[#00bcd4] hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-bold text-[#004466] mb-2 flex items-center"><span class="mr-2">🔍</span> What We
+            Collect</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Name, email, and contact number</li>
+            <li>Your property interests & preferences</li>
+            <li>Website activity to improve your experience</li>
+          </ul>
+        </div>
+        <div
+          class="bg-white/80 rounded-xl shadow-lg p-6 border-l-4 border-[#43cea2] hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-bold text-[#004466] mb-2 flex items-center"><span class="mr-2">🎯</span> Why We
+            Collect</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <li>To match you with your dream property</li>
+            <li>To personalize your journey</li>
+            <li>To send you the latest listings & offers</li>
+          </ul>
+        </div>
+        <div
+          class="bg-white/80 rounded-xl shadow-lg p-6 border-l-4 border-[#004466] hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-bold text-[#004466] mb-2 flex items-center"><span class="mr-2">🛡️</span> Data
+            Protection</h3>
+          <p>
+            We use advanced security to keep your data safe. Your information is never sold or shared without your
+            consent.
+          </p>
+        </div>
+        <div
+          class="bg-white/80 rounded-xl shadow-lg p-6 border-l-4 border-[#00bcd4] hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-bold text-[#004466] mb-2 flex items-center"><span class="mr-2">⚙️</span> Your Choices
+          </h3>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Access, update, or delete your data anytime</li>
+            <li>Unsubscribe from emails with one click</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 bg-gradient-to-r from-[#004466]/90 to-[#43cea2]/80 rounded-xl shadow-lg p-8 text-white">
+        <h3 class="text-2xl font-bold mb-2 flex items-center"><span class="mr-2">💬</span> Questions?</h3>
+        <p>
+          Reach out to our privacy team at
+          <a href="mailto:privacy@dreamhomes.com"
+            class="underline font-semibold hover:text-[#00bcd4]">privacy@dreamhomes.com</a>
+          — we're here to help!
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- Contact Section -->
+  <section id="contact" class="relative py-20 px-6 bg-gradient-to-br text-gray-900 overflow-hidden">
+    <div class="absolute top-0 left-0 w-40 h-40  rounded-full blur-2xl -z-10"></div>
+    <div class="absolute bottom-0 right-0 w-60 h-60  rounded-full blur-3xl -z-10"></div>
+    <div class="max-w-2xl mx-auto bg-white/90 rounded-3xl shadow-2xl p-10 md:p-14 relative z-10">
+      <h2 class="text-4xl font-extrabold text-center mb-8 text-[#004466] tracking-tight drop-shadow-lg">
+        <span
+          class="inline-block bg-gradient-to-r from-[#004466] via-[#00bcd4] to-[#43cea2] bg-clip-text text-transparent">
+          Get In Touch
+        </span>
+      </h2>
+      <form class="flex flex-col gap-6" id="contactForm">
+        <div class="flex gap-4">
+          <input type="text" placeholder="First Name"
+            class="flex-1 p-4 border-2 border-[#00bcd4] rounded-xl focus:ring-2 focus:ring-[#43cea2] outline-none transition"
+            required />
+          <input type="text" placeholder="Last Name"
+            class="flex-1 p-4 border-2 border-[#00bcd4] rounded-xl focus:ring-2 focus:ring-[#43cea2] outline-none transition"
+            required />
+        </div>
+        <input type="email" placeholder="Your Email"
+          class="p-4 border-2 border-[#00bcd4] rounded-xl focus:ring-2 focus:ring-[#43cea2] outline-none transition"
+          required />
+        <textarea placeholder="Your Message" rows="5"
+          class="p-4 border-2 border-[#00bcd4] rounded-xl focus:ring-2 focus:ring-[#43cea2] outline-none transition resize-none"
+          required></textarea>
+        <button type="submit"
+          class="mt-2 bg-gradient-to-r from-[#004466] via-[#00bcd4] to-[#43cea2] text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:scale-105 transition-transform duration-200 flex items-center justify-center gap-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 10.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4.5M17 8l-5 5-5-5" />
+          </svg>
+          Send Message
+        </button>
+      </form>
+      <!-- <div class="mt-10 text-center text-[#004466]">
+        <p class="mb-2 font-semibold">Or email us at</p>
+        <a href="mailto:hello@dreamhomes.com" class="underline hover:text-[#00bcd4] font-medium">hello@dreamhomes.com</a>
+        <div class="mt-4 flex justify-center gap-6">
+          <a href="#" aria-label="WhatsApp" class="text-2xl hover:text-[#43cea2] transition"><svg class="w-7 h-7 inline" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.15 1.6 5.97L0 24l6.19-1.62A11.93 11.93 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.19-3.48-8.52zM12 22c-1.85 0-3.66-.5-5.23-1.44l-.37-.22-3.68.96.98-3.59-.24-.37A9.93 9.93 0 0 1 2 12c0-5.52 4.48-10 10-10s10 4.48 10 10-4.48 10-10 10zm5.07-7.75c-.28-.14-1.65-.81-1.9-.9-.25-.09-.43-.14-.61.14-.18.28-.7.9-.86 1.08-.16.18-.32.2-.6.07-.28-.14-1.18-.44-2.25-1.41-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.34.42-.51.14-.17.18-.29.28-.48.09-.19.05-.36-.02-.5-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47-.16-.01-.35-.01-.54-.01-.19 0-.5.07-.76.34-.26.27-1 1-.97 2.43.03 1.43 1.04 2.81 1.19 3.01.15.2 2.05 3.13 5.01 4.27.7.24 1.25.38 1.68.48.71.15 1.36.13 1.87.08.57-.06 1.65-.67 1.89-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33z"/></svg></a>
+          <a href="#" aria-label="Phone" class="text-2xl hover:text-[#43cea2] transition"><svg class="w-7 h-7 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm0 12a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2zm12-12a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V5zm0 12a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2z"/></svg></a>
+        </div>
+      </div> -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#004466] text-white text-center py-4">
+    &copy; 2025 Dream Homes. All rights reserved.
+  </footer>
+
+  <!-- GSAP Animation Script -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero Section animations
+    gsap.from("#heroText", { opacity: 0, y: -50, duration: 1 });
+    gsap.from("#searchBox", { opacity: 0, scale: 0.8, duration: 1, delay: 0.5 });
+
+    // Property card animation
+    gsap.from(".property-card", {
+      scrollTrigger: {
+        trigger: ".property-card",
+        start: "top 80%",
+        toggleActions: "play none none reset"
+      },
+      opacity: 0,
+      y: 50,
+      duration: 2,
+      scale: 0.5,
+      stagger: 0.2
+    });
+
+    const heading = document.getElementById("headingText");
+    const letters = heading.textContent.trim().split("");
+
+    // Clear original text and wrap each letter with gradient & animation class
+    heading.innerHTML = letters
+      .map(letter => {
+        if (letter === " ") {
+          return `<span class="inline-block w-2">&nbsp;</span>`;
+        }
+        return `<span class="inline-block opacity-0 translate-y-3 bg-gradient-to-r from-[#004466] via-[#00bcd4] to-[#43cea2] bg-clip-text text-transparent">${letter}</span>`;
+      })
+      .join("");
+
+    // Animate with GSAP
+    gsap.to("#aboutHeading span span", {
+      scrollTrigger: {
+        trigger: "#about",
+        start: "top 100%",
+        toggleActions: "restart none none none"
+      },
+      opacity: 1,
+      y: 0,
+      stagger: {
+        each: 0.05
+      },
+      duration: 0.5,
+      ease: "back.out(1.7)"
+    });
+
+
+    // About paragraph fade-in
+    gsap.to(".about-para", {
+      scrollTrigger: {
+        trigger: "#about",
+        start: "top 80%",
+        toggleActions: "restart none none none"
+      },
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      stagger: 0.3,
+      ease: "power2.out"
+    });
+    // our section 
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from(".team-card", {
+      scrollTrigger: {
+        trigger: "#team",
+        start: "top 80%",
+      },
+      opacity: 0,
+      y: 50,
+      duration: 0.8,
+      stagger: 0.3,
+      ease: "power3.out"
+    });
+    //Moblie responsive humber menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    function openMobileMenu() {
+      mobileMenu.classList.remove('-translate-x-full');
+    }
+    function closeMobileMenu() {
+      mobileMenu.classList.add('-translate-x-full');
+    }
+    menuBtn.addEventListener('click', openMobileMenu);
+    closeMenu.addEventListener('click', closeMobileMenu);
+    // Optional: close menu on nav link click
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+  </script>
+</body>
+
+</html>
